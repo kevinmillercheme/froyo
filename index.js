@@ -15,13 +15,18 @@ console.log(flavorParsed);
 
 let flavorOccurance = {}; // initialization of histogram object
 
-for (let i=0; i<flavorParsed.length; i++) { // setting up for loop to iterate across entire length of flavor array
-    let flavor = flavorParsed[i]; // stating that for each run, the flavor variable is set to the flavor at that index of the array
-    if (flavorOccurance[flavor]) { // if this flavor is already in the object, increment its occurance quantity up by 1
-        flavorOccurance[flavor]++; // the actual incrementation
-    } else {
-        flavorOccurance[flavor] = 1; // if this flavor is NOT in the object, create it and set its occurance quantity to 1
+// function containing counting histogram with an input of an array containing values to be counted, returning an object
+function countFlavors(arrayOfNames) {
+    for (let i=0; i<flavorParsed.length; i++) { // setting up for loop to iterate across entire length of flavor array
+        let flavor = flavorParsed[i]; // stating that for each run, the flavor variable is set to the flavor at that index of the array
+        if (flavorOccurance[flavor]) { // if this flavor is already in the object, increment its occurance quantity up by 1
+            flavorOccurance[flavor]++; // the actual incrementation
+        } else {
+            flavorOccurance[flavor] = 1; // if this flavor is NOT in the object, create it and set its occurance quantity to 1
+        }
     }
+    return flavorOccurance
 }
 
-console.log(flavorOccurance); // printing the final object with occurance values
+let flavRepeats = countFlavors(flavorParsed); // passing parsed names into function for name counting
+console.log(flavRepeats); // printing the final object with occurance values
